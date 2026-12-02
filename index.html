@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#50AE2F">
+<title>Mein Training · JDAV Heilbronn</title>
+<style>
+/* VOICE: freundlich, klar, für Jugendliche am Handy · IDEA: Trainingskarte zum Abhaken
+   PICTURE: die Übungskarten selbst · COLOUR: DAV-Grün, Weiß, Schwarz · TYPE: Barlow / Barlow Condensed · LAYOUT: eine Spalte, Absenden unten fixiert */
+:root{--g:#50AE2F;--g2:#E3F2DC;--ink:#111;--mut:#5b615a;--line:#dcdfd9;--bg:#f4f5f3;--card:#fff;--warn:#B4541A;--red:#C0392B;--yel:#B7860B;
+  --disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow","Segoe UI",Roboto,Arial,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#eef1ec;--mut:#a3aa9f;--line:#30362d;--bg:#121412;--card:#1c1f1b;--g2:#22361a;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 var(--body);padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+header{background:var(--g);color:#000;padding:calc(14px + env(safe-area-inset-top,0px)) 18px 14px}
+header h1{margin:0;font:800 30px/1 var(--disp)}
+header p{margin:4px 0 0;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:14px}
+h2{font:700 22px/1.1 var(--disp);margin:22px 4px 8px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.hint{color:var(--mut);font-size:15px}
+.days{display:flex;gap:8px;flex-wrap:wrap}
+.chip{flex:1 1 0;padding:10px 4px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:700 15px/1.15 var(--body);cursor:pointer;min-height:48px;overflow-wrap:anywhere}
+.chip[aria-pressed=true]{border-color:var(--g);background:var(--g2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+.card.on{border-color:var(--g);box-shadow:0 0 0 1px var(--g)}
+.ch{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;cursor:pointer;width:100%;background:none;border:0;color:inherit;text-align:left;font:inherit}
+.tick{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:transparent;margin-top:2px}
+.card.on .tick{background:var(--g);border-color:var(--g);color:#000}
+.cn{font:700 21px/1.15 var(--disp)}
+.cz{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:99px;background:var(--g2);font-size:14px;font-weight:700}
+.ci{font-size:15px;color:var(--mut);margin-top:6px;white-space:pre-line}
+.cb{padding:0 16px 16px;display:none}
+.card.on .cb{display:block}
+.lbl{font-size:14px;color:var(--mut);margin:12px 0 6px;font-weight:600}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 24px/1 var(--body);cursor:pointer}
+.step input{width:76px;height:48px;text-align:center;font:700 20px var(--body);border-radius:12px;border:1px solid color-mix(in srgb,var(--g) 30%,var(--line));background:color-mix(in srgb,var(--g) 6%,var(--card));color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;gap:6px}
+.seg.s4{grid-template-columns:repeat(4,1fr)}.seg.s3{grid-template-columns:repeat(3,1fr)}
+.seg button{min-height:48px;padding:6px 4px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px/1.1 var(--body);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--g);background:var(--g2)}
+.seg.anst button[data-v="4"][aria-pressed=true]{border-color:var(--red)}
+.seg.anst button[data-v="3"][aria-pressed=true]{border-color:var(--yel)}
+textarea{width:100%;min-height:80px;border-radius:12px;border:1px solid color-mix(in srgb,var(--g) 30%,var(--line));background:color-mix(in srgb,var(--g) 6%,var(--card));color:var(--ink);font:17px/1.4 var(--body);padding:10px 12px}
+input[type=date]{height:48px;border-radius:12px;border:1px solid var(--line);padding:0 10px;font:17px var(--body);background:var(--card);color:var(--ink);margin-top:8px;width:100%}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar button{display:block;width:100%;max-width:640px;margin:0 auto;min-height:56px;border:0;border-radius:14px;background:var(--g);color:#000;font:800 22px var(--disp);cursor:pointer}
+.bar button:disabled{opacity:.45}
+.msg{padding:14px 16px;border-radius:14px;margin-bottom:12px;border-left:5px solid var(--g);background:var(--g2)}
+.msg.err{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.done{text-align:center;padding:40px 16px}
+.done .big{font:800 64px/1 var(--disp);color:var(--g)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<header><h1>Mein Training</h1><p id="sub">JDAV Heilbronn · Jugendförderung</p></header>
+<main id="m"><div class="box hint">Lädt …</div></main>
+<div class="bar" id="bar" hidden><button id="send" type="button">Training eintragen</button></div>
+<script>
+{
+/* ======= EINSTELLUNGEN: aus Supabase → Project Settings → API ======= */
+const SUPABASE_URL = "https://DEIN-PROJEKT.supabase.co";
+const SUPABASE_KEY = "DEIN-ANON-PUBLIC-KEY";
+/* ===================================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const dayOff = n => { const d = new Date(); d.setDate(d.getDate() - n); return ymd(d); };
+const nice = s => { if (!s) return ""; const [y, m, d] = s.split("-"); return `${Number(d)}.${Number(m)}.`; };
+const ANST = ["locker", "mittel", "hart", "am Limit"], TECH = ["sauber", "meist sauber", "unsauber"];
+const qs = new URLSearchParams(location.search);
+const TOKEN = (qs.get("t") || location.hash.replace(/^#t=?/, "") || "").trim();
+const QKEY = "jdav-train-queue";
+let plan = null, info = null, st = {day:dayOff(0), items:{}, note:""};
+
+async function rpc(fn, body){
+  const r = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`, {method:"POST", headers:{"Content-Type":"application/json", apikey:SUPABASE_KEY, Authorization:"Bearer " + SUPABASE_KEY}, body:JSON.stringify(body)});
+  const t = await r.text(); let j = null; try{ j = t ? JSON.parse(t) : null; }catch(e){}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Fehler " + r.status));
+  return j;
+}
+function queue(){ try{ return JSON.parse(localStorage.getItem(QKEY) || "[]"); }catch(e){ return []; } }
+function setQueue(q){ try{ localStorage.setItem(QKEY, JSON.stringify(q)); }catch(e){} }
+async function flush(){
+  const q = queue(); if (!q.length) return 0; const rest = []; let n = 0;
+  for (const x of q){ try{ await rpc("app_submit", x); n++; }catch(e){ if (/Datum|ungültig|Unbekannt/.test(e.message)) continue; rest.push(x); } }
+  setQueue(rest); return n;
+}
+const firstNum = s => { const m = String(s || "").match(/(\d+)\s*[×x]\s*(\d+)/i); return m ? [Number(m[1]), Number(m[2])] : [null, null]; };
+function allEx(){ const l = []; (plan.gruppe || []).forEach((e, i) => l.push(Object.assign({teil:"gruppe", key:"g" + i}, e))); (plan.schwerpunkt || []).forEach((e, i) => l.push(Object.assign({teil:"schwerpunkt", key:"s" + i}, e))); return l; }
+
+function card(e){
+  const it = st.items[e.key], on = !!it;
+  const seg = (k, arr, cls) => `<div class="seg ${cls}" role="group">${arr.map((l, i) => `<button type="button" data-k="${e.key}" data-f="${k}" data-v="${i + 1}" aria-pressed="${on && it[k] === i + 1}">${l}</button>`).join("")}</div>`;
+  const stp = (k, lab) => `<div><div class="lbl">${lab}</div><div class="step"><button type="button" data-k="${e.key}" data-f="${k}" data-d="-1" aria-label="weniger">−</button><input inputmode="decimal" data-k="${e.key}" data-in="${k}" value="${on && it[k] != null ? it[k] : ""}" aria-label="${lab}"><button type="button" data-k="${e.key}" data-f="${k}" data-d="1" aria-label="mehr">+</button></div></div>`;
+  return `<div class="card${on ? " on" : ""}"><button type="button" class="ch" data-tog="${e.key}" aria-expanded="${on}"><span class="tick" aria-hidden="true">✓</span><span><div class="cn">${esc(e.n)}</div>${e.ziel ? `<span class="cz">${esc(e.ziel)}</span>` : ""}${e.info ? `<div class="ci">${esc(e.info)}</div>` : ""}</span></button>
+    <div class="cb">${on ? `<div class="row2">${stp("sets", "Sätze")}${stp("reps", e.sek ? "Sekunden" : "Wdh. / Sek.")}</div>
+      ${e.kg ? `<div class="lbl">Zusatzgewicht kg</div><div class="step"><input inputmode="decimal" data-k="${e.key}" data-in="kg" value="${it.kg ?? ""}" aria-label="Zusatzgewicht"></div>` : ""}
+      <div class="lbl">Wie anstrengend?</div>${seg("anst", ANST, "s4 anst")}
+      <div class="lbl">Technik</div>${seg("tech", TECH, "s3")}` : ""}</div></div>`;
+}
+function render(){
+  const m = $("#m");
+  if (!plan){ return; }
+  const ex = allEx(), g = ex.filter(e => e.teil === "gruppe"), s = ex.filter(e => e.teil === "schwerpunkt");
+  const chosen = [dayOff(0), dayOff(1), dayOff(2)].includes(st.day) ? st.day : "x";
+  m.innerHTML = `${info.offen ? `<div class="msg">Schon ${info.offen} Training${info.offen === 1 ? "" : "s"} eingetragen${info.zuletzt ? `, zuletzt am ${nice(info.zuletzt)}` : ""}. Weiter so!</div>` : ""}
+    ${plan.hinweis ? `<div class="box">${esc(plan.hinweis)}</div>` : ""}
+    <h2>Wann hast du trainiert?</h2>
+    <div class="box"><div class="days">${[["Heute", dayOff(0)], ["Gestern", dayOff(1)], ["Vorgestern", dayOff(2)]].map(([l, d]) => `<button type="button" class="chip" data-day="${d}" aria-pressed="${chosen === d}">${l}</button>`).join("")}<button type="button" class="chip" data-day="x" aria-pressed="${chosen === "x"}">Anderer Tag</button></div>
+      ${chosen === "x" ? `<input type="date" id="day" value="${st.day}" min="${dayOff(21)}" max="${dayOff(0)}">` : ""}</div>
+    ${g.length ? `<h2>Gruppenteil</h2>${g.map(card).join("")}` : ""}
+    ${s.length ? `<h2>Dein Schwerpunkt</h2>${s.map(card).join("")}` : ""}
+    ${!ex.length ? `<div class="box hint">Für dich ist gerade kein Plan hinterlegt. Frag deine Trainer:in.</div>` : ""}
+    <h2>Wie ging es dir?</h2>
+    <div class="box"><textarea id="note" maxlength="500" placeholder="Freiwillig: z. B. was gut lief oder ob etwas wehgetan hat">${esc(st.note)}</textarea></div>
+    <p class="hint" style="text-align:center">Tippe auf eine Übung, die du gemacht hast.</p>`;
+  $("#bar").hidden = !ex.length; upd();
+}
+function upd(){ const n = Object.keys(st.items).length; const b = $("#send"); b.disabled = !n; b.textContent = n ? `${n} Übung${n === 1 ? "" : "en"} eintragen` : "Training eintragen"; }
+function fail(t){ $("#m").innerHTML = `<div class="msg err">${t}</div>`; $("#bar").hidden = true; }
+
+document.addEventListener("click", async ev => {
+  const t = ev.target.closest("button"); if (!t) return;
+  if (t.dataset.day){ st.day = t.dataset.day === "x" ? dayOff(3) : t.dataset.day; render(); return; }
+  if (t.dataset.tog){ const k = t.dataset.tog; if (st.items[k]) delete st.items[k]; else { const e = allEx().find(x => x.key === k), [s, r] = firstNum(e.ziel); st.items[k] = {sets:s, reps:r, kg:null, anst:0, tech:0}; } render(); return; }
+  if (t.dataset.k && t.dataset.f){
+    const it = st.items[t.dataset.k]; if (!it) return;
+    if (t.dataset.d){ const v = Math.max(0, (Number(it[t.dataset.f]) || 0) + Number(t.dataset.d)); it[t.dataset.f] = v; }
+    else { const v = Number(t.dataset.v); it[t.dataset.f] = it[t.dataset.f] === v ? 0 : v; }
+    render(); return;
+  }
+  if (t.id === "send"){
+    const ex = allEx(), items = Object.entries(st.items).map(([k, v]) => { const e = ex.find(x => x.key === k); return {teil:e.teil, n:e.n, kat:e.kat || "", sets:v.sets, reps:v.reps, kg:v.kg, anst:v.anst || null, tech:v.tech ? TECH[v.tech - 1] : ""}; });
+    const body = {p_token:TOKEN, p_day:st.day, p_payload:{items, note:st.note.trim()}};
+    t.disabled = true; t.textContent = "Wird gesendet …";
+    try{ await rpc("app_submit", body); done(false); }
+    catch(e){ if (/Datum|ungültig|Unbekannt|Zu viele/.test(e.message)){ t.disabled = false; upd(); alertBox(e.message); } else { const q = queue(); q.push(body); setQueue(q); done(true); } }
+  }
+});
+document.addEventListener("input", ev => {
+  const el = ev.target;
+  if (el.id === "note"){ st.note = el.value; return; }
+  if (el.id === "day"){ if (el.value) st.day = el.value; return; }
+  if (el.dataset.in){ const it = st.items[el.dataset.k]; if (!it) return; const v = Number(String(el.value).replace(",", ".")); it[el.dataset.in] = el.value === "" || !isFinite(v) ? null : v; }
+});
+function alertBox(t, ok){ const d = document.createElement("div"); d.className = ok ? "msg" : "msg err"; d.textContent = t; $("#m").prepend(d); window.scrollTo(0, 0); }
+function done(offline){
+  $("#bar").hidden = true;
+  $("#m").innerHTML = `<div class="box done"><div class="big">Danke!</div><p>${offline ? "Kein Internet: Dein Training ist auf dem Handy gespeichert und wird beim nächsten Öffnen dieser Seite gesendet." : `Dein Training vom ${nice(st.day)} ist eingetragen.`}</p><p><button type="button" class="chip" id="again" style="flex:none;padding:12px 20px">Noch ein Training eintragen</button></p></div>`;
+  $("#again").onclick = () => { st = {day:dayOff(0), items:{}, note:""}; load(); };
+  window.scrollTo(0, 0);
+}
+async function load(){
+  if (!TOKEN || TOKEN.length < 12) return fail("Dieser Link ist unvollständig. Bitte nutze den persönlichen Link von deiner Trainer:in.");
+  if (/DEIN-PROJEKT/.test(SUPABASE_URL)) return fail("Die Seite ist noch nicht eingerichtet (Supabase-Adresse fehlt).");
+  try{
+    const sent = await flush();
+    const r = await rpc("app_get_plan", {p_token:TOKEN});
+    if (!r) return fail("Dieser Link ist nicht (mehr) gültig. Bitte frag deine Trainer:in nach deinem aktuellen Link.");
+    plan = r.plan || {}; info = r;
+    if (plan.titel) $("#sub").textContent = plan.titel + (plan.gueltig ? " · bis " + nice(plan.gueltig) : "");
+    render();
+    if (sent) alertBox(`${sent} gespeicherte${sent === 1 ? "s Training wurde" : " Trainings wurden"} nachträglich gesendet.`, true);
+  }catch(e){ fail("Keine Verbindung. Prüfe dein Internet und lade die Seite neu."); }
+}
+load();
+}
+</script>
+</body>
+</html>
